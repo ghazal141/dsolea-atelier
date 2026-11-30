@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="D’SOLÉA Atelier | Handmade scented candles and soulful artistic decor. Let your space glow with soul.">
+  <meta name="keywords" content="candles, handmade candles, scented candles, decor, luxury gifts, soulful candles">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | D’SOLÉA Atelier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!--Header-->
+<header class="checkout-header">
+  <div class="header-logo" style="display: flex; align-items: center;">
+    <img src="images/D’SOLÉA logo.png" alt="Logo" style="width:40px;" class="rounded-pill">
+    <h2 style="margin-left: 10px; font-family: 'Georgia', serif; color: #4B2C3F;">D’SOLÉA Atelier</h2>
+  </div>
+  <nav class="checkout-nav">
+    <ul>
+      <li><a href="cart.html">← Back to Cart</a></li>
+      <li><a href="shop.html">Continue Shopping</a></li>
+      <li><button type="button" onclick="toggleLanguage()" class="lang-btn">العربية</button></li>
+    </ul>
+  </nav>
+</header>
+<section class="checkout-wrapper">
+  <h1 class="title">Checkout</h1>
+
+  <!-- ملخص الطلب من السلة (js/checkout.js) -->
+  <div id="order-summary" class="order-summary">
+    <h2>Order Summary</h2>
+    <ul id="summary-items" class="summary-items"></ul>
+    <p class="summary-total"><span>Total</span>: <span id="summary-total"></span></p>
+  </div>
+
+  <div id="checkout-error" class="checkout-error" role="alert" hidden></div>
+
+  <form id="checkout-form" action="order-confirmation.html" method="get" novalidate>
+    <input type="text" id="co-name" name="fullName" placeholder="Full Name" required />
+    <input type="text" id="co-address" name="address" placeholder="Shipping Address" required />
+    <input type="email" id="co-email" name="email" placeholder="Email Address" required />
+    <select id="co-payment" name="paymentMethod" required>
+      <option value="">Select Payment Method</option>
+      <option value="Shamcash">Shamcash</option>
+      <option value="cod">Cash on Delivery</option>
+    </select>
+    <button class="place-order" id="place-order" type="submit">Place Order</button>
+  </form>
+</section>
+<!--footer-->
+<footer class="checkout-footer">
+  <div class="footer-brand">
+    <p><bdi>© 2025 D’SOLÉA Atelier</bdi></p>
+  </div>
+  <div class="footer-secure">
+    <span class="secure-icon">🔒</span>
+    <span>Secure Checkout</span>
+  </div>
+</footer>
+<script src="js/translations.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/cart-badge.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/session.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

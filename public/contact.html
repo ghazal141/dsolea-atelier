@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="D’SOLÉA Atelier | Handmade scented candles and soulful artistic decor. Let your space glow with soul.">
+  <meta name="keywords" content="candles, handmade candles, scented candles, decor, luxury gifts, soulful candles">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | D’SOLÉA Atelier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-logo" style="display: flex; align-items: center;">
+      <img src="images/D’SOLÉA logo.png" alt="Avatar Logo" style="width:40px;" class="rounded-pill">
+      <div class="logo" style="margin-left: 10px; font-family: 'Georgia', serif;"> D’SOLÉA Atelier</div>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="journal.html">Journal</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="cart.html" class="nav-cart"><span data-i18n="nav_cart">Cart</span> <span class="cart-count" hidden>0</span></a>
+    </nav>
+    <a href="shop.html" class="cta-btn">Explore Collections</a>
+    <button type="button" onclick="toggleLanguage()" class="lang-btn">العربية</button>
+  </header>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contactSection">
+    <div class="contact-intro">
+      <h1 id="contactTitle">Let’s Connect</h1>
+      <p id="contactText">Whether you're seeking candle care advice, curious about our craft, or simply want to say hello, we're here for you.</p>
+    </div>
+
+    <div class="contact-wrapper">
+      <form class="contact-form" action="/contact" method="POST">
+        <input type="text" name="name" id="nameField" placeholder="Your Name" required>
+        <input type="email" name="email" id="emailField" placeholder="Your Email" required>
+        <input type="text" name="subject" id="subjectField" placeholder="Subject" required>
+        <textarea name="message" id="messageField" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit" class="cta-btn" id="sendBtn">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <h2>Contact Information</h2>
+        <p><i class="fa-solid fa-envelope"></i> <bdi dir="ltr">hello@dsolea.com</bdi></p>
+        <p><i class="fa-solid fa-phone"></i> <bdi dir="ltr">+963 999 999 999</bdi></p>
+        <p><i class="fa-solid fa-location-dot"></i> Jaramana, Syria</p>
+        <p><i class="fa-solid fa-clock"></i> Mon–Fri: 9AM–6PM | Sat–Sun: 10AM–4PM</p>
+      </div>
+    </div>
+
+    <p class="closing-note">✨ Every candle starts with a spark. Let your message be ours.</p>
+  </section>
+
+  <!-- Footer -->
+   <footer class="site-footer" style="padding: 40px 20px; text-align: center;">
+    <p><bdi>© 2025 D’SOLÉA Atelier</bdi></p>
+    <nav>
+      <a href="#">Shipping & Returns</a> | 
+      <a href="#">FAQ</a>
+    </nav>
+    <p>Follow us: 
+      <a href="#">Instagram</a> | 
+      <a href="#">Pinterest</a> | 
+      <a href="#">Facebook</a>
+    </p>
+  </footer>
+
+<script src="js/translations.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/cart-badge.js"></script>
+</body>
+</html>

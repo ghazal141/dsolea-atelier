@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة التحكم | D’SOLÉA Atelier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <!-- تسجيل الدخول -->
+  <section id="login-view" class="login-view" hidden>
+    <form id="login-form" class="login-card" autocomplete="off">
+      <div class="brand"><bdi>D’SOLÉA Atelier</bdi></div>
+      <h1>لوحة التحكم</h1>
+      <p class="muted">أدخلي كلمة مرور لوحة التحكم للمتابعة</p>
+      <label for="login-password">كلمة المرور</label>
+      <input type="password" id="login-password" required autofocus>
+      <div id="login-error" class="form-error" role="alert"></div>
+      <button type="submit" class="btn btn-primary btn-block">دخول</button>
+    </form>
+  </section>
+
+  <!-- اللوحة -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand"><bdi>D’SOLÉA Atelier</bdi> <span class="tag">لوحة التحكم</span></div>
+      <nav class="topbar-actions">
+        <a href="/shop.html" target="_blank" rel="noopener" class="btn btn-ghost">عرض المتجر ↗</a>
+        <button type="button" id="logout-btn" class="btn btn-ghost">تسجيل الخروج</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- أرقام سريعة -->
+      <div class="stats">
+        <button type="button" class="stat" data-goto="products" data-stock-filter="">
+          <span class="stat-num" id="stat-products">—</span><span class="stat-label">منتج</span>
+        </button>
+        <button type="button" class="stat stat-warn" data-goto="products" data-stock-filter="low">
+          <span class="stat-num" id="stat-low">—</span><span class="stat-label">كمية قليلة (3 أو أقل)</span>
+        </button>
+        <button type="button" class="stat stat-danger" data-goto="products" data-stock-filter="out">
+          <span class="stat-num" id="stat-out">—</span><span class="stat-label">نفدت الكمية</span>
+        </button>
+        <button type="button" class="stat stat-accent" data-goto="orders">
+          <span class="stat-num" id="stat-new-orders">—</span><span class="stat-label">طلب جديد</span>
+        </button>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab active" role="tab" data-tab="products">المنتجات والمخزون</button>
+        <button type="button" class="tab" role="tab" data-tab="orders">الطلبات <span class="tab-badge" id="orders-badge" hidden></span></button>
+      </nav>
+
+      <!-- ===== المنتجات ===== -->
+      <section id="products-view">
+      <div class="page-head">
+        <div>
+          <h1>المنتجات</h1>
+          <p class="muted" id="count-text">—</p>
+        </div>
+        <button type="button" id="add-btn" class="btn btn-primary">+ إضافة منتج</button>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="ابحثي بالاسم أو المكوّنات...">
+        <select id="filter-scent">
+          <option value="">كل العائلات</option>
+        </select>
+        <select id="filter-material">
+          <option value="">كل الأوعية</option>
+        </select>
+        <select id="filter-stock">
+          <option value="">كل الكميات</option>
+          <option value="low">كمية قليلة (3 أو أقل)</option>
+          <option value="out">نفدت الكمية</option>
+          <option value="in">متوفر</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="products-table">
+          <thead>
+            <tr>
+              <th class="col-img">الصورة</th>
+              <th>المنتج</th>
+              <th>العائلة</th>
+              <th>الوعاء</th>
+              <th>الاحتراق</th>
+              <th>السعر</th>
+              <th class="col-stock">المخزون</th>
+              <th>مميز</th>
+              <th class="col-actions">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="products-body">
+            <tr><td colspan="9" class="state">جارٍ التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+
+      <!-- ===== الطلبات ===== -->
+      <section id="orders-view" hidden>
+        <div class="page-head">
+          <div>
+            <h1>الطلبات</h1>
+            <p class="muted" id="orders-count-text">—</p>
+          </div>
+          <button type="button" id="refresh-orders" class="btn btn-ghost">↻ تحديث</button>
+        </div>
+        <div class="toolbar toolbar-orders">
+          <input type="search" id="orders-search" placeholder="ابحثي برقم الطلب أو اسم الزبون أو الإيميل...">
+          <select id="orders-status">
+            <option value="">كل الحالات</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="products-table orders-table">
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>التاريخ</th>
+                <th>الزبون</th>
+                <th>المنتجات</th>
+                <th>المجموع</th>
+                <th>الحالة</th>
+                <th class="col-actions">تفاصيل</th>
+              </tr>
+            </thead>
+            <tbody id="orders-body">
+              <tr><td colspan="7" class="state">جارٍ التحميل...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نموذج الإضافة / التعديل -->
+  <div id="product-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <form id="product-form" class="modal-card" novalidate>
+      <div class="modal-head">
+        <h2 id="modal-title">إضافة منتج</h2>
+        <button type="button" class="icon-btn" data-close aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-title">الاسم بالإنجليزي *</label>
+            <input id="f-title" name="title" dir="ltr" required maxlength="120" placeholder="Vanilla & Fig">
+          </div>
+          <div class="field">
+            <label for="f-titleAr">الاسم بالعربي</label>
+            <input id="f-titleAr" name="titleAr" maxlength="120" placeholder="الفانيلا والتين">
+          </div>
+          <div class="field">
+            <label for="f-notes">المكوّنات بالإنجليزي *</label>
+            <input id="f-notes" name="notes" dir="ltr" required maxlength="300" placeholder="Madagascar Vanilla, Black Fig, Musk">
+          </div>
+          <div class="field">
+            <label for="f-notesAr">المكوّنات بالعربي</label>
+            <input id="f-notesAr" name="notesAr" maxlength="300" placeholder="فانيلا مدغشقر، تين أسود، مسك">
+          </div>
+          <div class="field">
+            <label for="f-scent">العائلة العطرية *</label>
+            <select id="f-scent" name="scent" required></select>
+          </div>
+          <div class="field">
+            <label for="f-material">نوع الوعاء *</label>
+            <select id="f-material" name="material" required></select>
+          </div>
+          <div class="field">
+            <label for="f-price">السعر (ل.س) *</label>
+            <input id="f-price" name="price" type="number" min="0" step="500" required dir="ltr">
+          </div>
+          <div class="field">
+            <label for="f-burn">مدة الاحتراق (ساعة) *</label>
+            <input id="f-burn" name="burn" type="number" min="1" max="500" required dir="ltr">
+          </div>
+          <div class="field">
+            <label for="f-stock">الكمية بالمخزون *</label>
+            <input id="f-stock" name="stock" type="number" min="0" max="100000" step="1" required dir="ltr">
+            <small class="muted">إذا كانت 0 يظهر المنتج بالموقع مع رسالة "نفدت الكمية".</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>صورة المنتج</label>
+          <div class="image-field">
+            <div class="image-preview" id="img-preview"><span>لا توجد صورة</span></div>
+            <div class="image-inputs">
+              <input id="f-img" name="img" dir="ltr" placeholder="images/shop/Floral/my-candle.png">
+              <label class="btn btn-ghost file-btn">
+                رفع صورة من الجهاز
+                <input type="file" id="f-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              </label>
+              <small class="muted">ارفعي صورة (حتى 5 ميغابايت)، أو اكتبي مسار صورة موجودة بمجلد images.</small>
+            </div>
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="f-featured" name="featured">
+          عرضه ضمن "منتجات مميزة" بالصفحة الرئيسية
+        </label>
+
+        <div id="form-error" class="form-error" role="alert"></div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary" id="save-btn">حفظ</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- تفاصيل الطلب -->
+  <div id="order-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-order></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="order-modal-title">الطلب</h2>
+        <button type="button" class="icon-btn" data-close-order aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body" id="order-modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close-order>إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- تأكيد الحذف -->
+  <div id="confirm-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-cancel></div>
+    <div class="modal-card modal-sm" role="alertdialog" aria-labelledby="confirm-title">
+      <div class="modal-body">
+        <h2 id="confirm-title">تأكيد</h2>
+        <p id="confirm-text" class="muted"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-cancel>إلغاء</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

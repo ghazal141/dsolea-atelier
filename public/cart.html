@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | D’SOLÉA Atelier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-logo" style="display: flex; align-items: center;">
+      <img src="images/D’SOLÉA logo.png" alt="Logo" style="width:40px;" class="rounded-pill">
+      <div class="logo" style="margin-left: 10px; font-family: 'Georgia', serif;"> D’SOLÉA Atelier</div>
+    </div>
+    <nav>
+      <a href="index.html" data-i18n="nav_home">Home</a>
+      <a href="shop.html" data-i18n="nav_shop">Shop</a>
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="journal.html" data-i18n="nav_journal">Journal</a>
+      <a href="contact.html" data-i18n="nav_contact">Contact</a>
+      <a href="cart.html" class="nav-cart"><span data-i18n="nav_cart">Cart</span> <span class="cart-count" hidden>0</span></a>
+    </nav>
+    <a href="shop.html" class="cta-btn" data-i18n="explore_collections">Explore Collections</a>
+    <button type="button" onclick="toggleLanguage()" class="lang-btn">العربية</button>
+  </header>
+
+  <!-- السلة: تُرسم من localStorage ويتم التحقق من المخزون من السيرفر (js/cart.js) -->
+  <main class="cart cart-page">
+    <h1 class="cart-title">Your Cart</h1>
+
+    <div id="cart-notice" class="cart-notice" role="status" hidden></div>
+
+    <div id="cart-container" class="cart-container">
+      <p class="cart-loading">Loading your cart...</p>
+    </div>
+
+    <div id="cart-empty" class="cart-empty" hidden>
+      <p>Your cart is empty.</p>
+      <a href="shop.html" class="cta-btn">Browse the shop</a>
+    </div>
+
+    <div id="cart-summary" class="summary" hidden>
+      <p><span>Subtotal</span>: <span id="subtotal"></span></p>
+      <button type="button" id="checkout-btn" class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="cart-footer" style="padding: 40px 20px; text-align: center;">
+    <p><bdi>© 2025 D’SOLÉA Atelier</bdi></p>
+    <nav>
+      <a href="#">Shipping & Returns</a> |
+      <a href="#">FAQ</a>
+    </nav>
+  </footer>
+
+<script src="js/translations.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/cart-badge.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/session.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

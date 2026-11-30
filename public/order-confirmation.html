@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="D’SOLÉA Atelier | Handmade scented candles and soulful artistic decor. Let your space glow with soul.">
+  <meta name="keywords" content="candles, handmade candles, scented candles, decor, luxury gifts, soulful candles">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D’SOLÉA Atelier | Handmade Scented Candles </title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-logo" style="display: flex; align-items: center;">
+      <img src="images/D’SOLÉA logo.png" alt="Avatar Logo" style="width:40px;" class="rounded-pill">
+      <div class="logo" style="margin-left: 10px; font-family: 'Georgia', serif;"> D’SOLÉA Atelier</div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="journal.html">Journal</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html" class="nav-cart"><span data-i18n="nav_cart">Cart</span> <span class="cart-count" hidden>0</span></a>
+    </nav>
+    <a href="shop.html" class="cta-btn">Unwrap More Beauty</a>
+    <button type="button" onclick="toggleLanguage()" class="lang-btn">العربية</button>
+  </header>
+
+  <!-- Thank You Section -->
+  <section class="thank-you-section">
+    <div class="thank-you-content">
+      <div class="thank-you-text fade-in">
+        <h1>Thank You</h1>
+        <p class="order-number" id="order-number-box" hidden><span>Your order number</span>: <bdi id="order-number" dir="ltr"></bdi></p>
+        <p>
+          As the flame rises from the heart of the lotus,<br>
+          may your soul glow with warmth, grace, and serenity.<br>
+          Your journey with D’SOLÉA has just begun.
+        </p>
+        <a href="shop.html" class="cta-btn">Unwrap More Beauty</a>
+      </div>
+      <div class="thank-you-image fade-in">
+        <img src="images/louts.png" alt="Lotus with Flame" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p><bdi>© 2025 D’SOLÉA Atelier</bdi></p>
+    <nav>
+      <a href="#">Privacy Policy</a> | 
+      <a href="#">Shipping & Returns</a> | 
+      <a href="#">FAQ</a>
+    </nav>
+    <p>Follow us: 
+      <a href="#">Instagram</a> | 
+      <a href="#">Pinterest</a> | 
+      <a href="#">Facebook</a>
+    </p>
+  </footer>
+
+<script>
+  // رقم الطلب يأتي من صفحة الدفع: order-confirmation.html?order=DS-1001
+  (function () {
+    const number = new URLSearchParams(location.search).get("order");
+    if (number && /^DS-\d+$/.test(number)) {
+      document.getElementById("order-number").textContent = number;
+      document.getElementById("order-number-box").hidden = false;
+    }
+  })();
+</script>
+<script src="js/translations.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/cart-badge.js"></script>
+</body>
+</html>

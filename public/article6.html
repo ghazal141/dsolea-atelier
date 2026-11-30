@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D’SOLÉA Atelier | Behind Every Flame, There’s a Story</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Lato&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+<!-- Header -->
+  <header>
+    <div class="header-logo" style="display: flex; align-items: center;">
+      <img src="images/D’SOLÉA logo.png" alt="Avatar Logo" style="width:40px;" class="rounded-pill">
+      <div class="logo" style="margin-left: 10px; font-family: 'Georgia', serif;"> D’SOLÉA Atelier</div>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html" data-i18n="nav_home">Home</a>
+      <a href="shop.html" data-i18n="nav_shop">Shop</a>
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="journal.html" class="active" data-i18n="nav_journal">Journal</a>
+      <a href="contact.html" data-i18n="nav_contact">Contact</a>
+      <a href="cart.html" class="nav-cart"><span data-i18n="nav_cart">Cart</span> <span class="cart-count" hidden>0</span></a>
+    </nav>
+    <a href="shop.html" class="cta-btn" data-i18n="explore_collections">Explore Collections</a>
+    <button type="button" onclick="toggleLanguage()" class="lang-btn">العربية</button>
+  </header>
+
+  <!-- اسم البراند تحت الشريط وفوق الهيرو -->
+  <div class="brand-heading">
+    D’SOLÉA 
+  </div>
+
+  <!-- Hero -->
+  <section class="hero-article">
+    <div class="hero-article-container" style="background-image: url('images/journal/story-behind-flame.png');">
+      <div class="hero-article-text">
+        <div class="hero-article-title">Behind Every Flame</div>
+        <div class="hero-article-title">There’s a Story</div>
+        <div class="hero-article-title">How We Design Our Candles</div>
+        <div class="hero-article-subtitle">
+          Every candle is born from an idea, from a moment of silence, and from the desire to turn light into memory.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article Content -->
+  <section class="article-content">
+    <p class="article-intro">
+      Candle design is not just craft—it’s a journey that begins with scent selection and ends with the sparkle of flame.
+    </p>
+
+    <div class="mood-wrapper">
+      <div class="mood-card">
+        <h3>Choosing scents</h3>
+        <p>We seek blends that reflect emotions—lavender for calm, rose for passion, vanilla for warmth.</p>
+      </div>
+      <div class="mood-card">
+        <h3>Colors & materials</h3>
+        <p>Each shade carries meaning, and every vessel adds character, from clear glass to luxurious resin.</p>
+      </div>
+      <div class="mood-card">
+        <h3>Artistic touch</h3>
+        <p>Adding elements like gold leaf or dried flowers transforms the candle into art.</p>
+      </div>
+      <div class="mood-card">
+        <h3>Identity</h3>
+        <p>Each design mirrors the brand’s philosophy—that a candle is more than a product, it’s a story.</p>
+      </div>
+      <div class="mood-card">
+        <h3>The final journey</h3>
+        <p>When the candle is lit, its story begins with you, becoming part of your daily ritual.</p>
+      </div>
+    </div>
+
+    <p class="closing-note"> Behind every flame, there’s a story waiting to be told✨</p>
+    <a href="shop.html" class="cta-button">Explore our candle designs</a>
+  </section>
+
+  <div class="gold-divider"></div>
+
+  <!-- Related Articles -->
+  <section class="related">
+    <h3>Related Articles</h3>
+    <ul>
+      <li><a href="article1.html">Choose Your Candle by Mood</a></li>
+      <li><a href="article2.html">A Candle Is Enough to Say: I’m Thinking of You</a></li>
+      <li><a href="article3.html">Evening Rituals: How to Create a Moment of Calm?</a></li>
+      <li><a href="article4.html">Autumn Candles: Warmth in the Cold</a></li>
+      <li><a href="article5.html">Love Candles: An Unforgettable Gift for Valentine’s Day</a></li>
+    </ul>
+    <a href="journal.html" class="cta-button">Back to Journal</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="padding: 40px 20px; text-align: center;">
+    <p><bdi>© 2025 D’SOLÉA Atelier</bdi></p>
+    <nav> 
+      <a href="#">Shipping & Returns</a> | 
+      <a href="#">FAQ</a>
+    </nav>
+    <p>Follow us: 
+      <a href="#">Instagram</a> | 
+      <a href="#">Pinterest</a> | 
+      <a href="#">Facebook</a>
+    </p>
+  </footer>
+  <script src="js/translations.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/cart-badge.js"></script>
+</body>
+</html>

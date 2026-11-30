@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="D’SOLÉA Atelier | Handmade scented candles and soulful artistic decor. Let your space glow with soul.">
+  <meta name="keywords" content="candles, handmade candles, scented candles,  decor, luxury gifts, soulful candles">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D’SOLÉA Atelier | Handmade Scented Candles </title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="D'SOLÉA logo.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+    <header>
+   <div class="header-logo" style="display: flex; align-items: center;">
+  <img src="images/D’SOLÉA logo.png" alt="Avatar Logo" style="width:40px;" class="rounded-pill">
+  <div class="logo" style="margin-left: 10px; font-family: 'Georgia', serif;"> D’SOLÉA Atelier</div>
+</div>
+    <nav>
+      <a href="index.html" data-i18n="nav_home">Home</a>
+      <a href="shop.html" data-i18n="nav_shop">Shop</a>
+      <a href="#stories" data-i18n="nav_about">About</a>
+      <a href="#journal" data-i18n="nav_journal">Journal</a>
+      <a href="contact.html" data-i18n="nav_contact">Contact</a>
+      <a href="cart.html" class="nav-cart"><span data-i18n="nav_cart">Cart</span> <span class="cart-count" hidden>0</span></a>
+
+    </nav>
+    <a href="#shop" class="cta-btn" data-i18n="explore_collections">Explore Collections</a>
+    <button type="button" onclick="toggleLanguage()" class="lang-btn">العربية</button>
+  </header>
+ <!-- Hero Section -->
+  
+<section class="hero" id="home">
+  <div class="section-container">
+    <div class="section-title">
+      Let your space
+    </div>
+    <div class="section-subtitle">
+      glow with soul.
+    </div>
+    <div class="candle">
+      <img src="images/louts_candle purple.png" alt="Glowing Candle" class="glow-candle">
+    </div>
+  </div>
+</section>
+
+<!-- You may move additional CSS from your snippet to your main CSS file if you want less inline styling -->
+
+  <!-- Featured Products -->
+  <section class="products" id="shop">
+  <h2>Featured Products</h2>
+<!-- المنتجات المميزة تُجلب من السيرفر (المنتجات المعلَّمة "مميز" في لوحة التحكم) -->
+  <div class="product-grid" id="featured-grid"></div>
+</section>
+
+
+  <!-- Stories -->
+ <section class="stories" id="stories" style="padding: 60px 40px;">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 60px; flex-wrap: wrap;">
+
+    <!-- الصور جنب بعض على اليسار -->
+    <div style="flex: 1; min-width: 300px; display: flex; gap: 24px;">
+      <img src="images/Lavender handmade candle.png" alt="Glass Candle"
+           style="width: 100%; max-width: 200px; border-radius: 12px;">
+      <img src="images/lotus-flame.jpg" alt="Lotus Flame"
+           style="width: 100%; max-width: 200px; border-radius: 12px;">
+    </div>
+
+    <!-- النص على اليمين -->
+    <div style="flex: 1; min-width: 300px;">
+      <h2 style="margin-bottom: 16px;">Stories Behind the Art</h2>
+      <p style="margin-bottom: 20px;">Each candle is born from a moment of stillness, designed to ignite warmth and memory within you.</p>
+      <a href="about.html" class="cta-btn">Read Our Story</a>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Journal -->
+<section class="journal" id="journal" style="padding: 60px 20px;">
+  <h2 style="text-align: center; margin-bottom: 40px;">D’SOLÉA Journal</h2>
+  <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+
+    <!-- المقال الأول -->
+    <div style="flex: 1; min-width: 280px; max-width: 300px; text-align: center;">
+      <img src="images/evening-rituals.png" alt="Evening Rituals of Serenity"
+           style="width: 100%; max-width: 300px; aspect-ratio: 1/1; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+      <h3>Evening Rituals of Serenity</h3>
+    </div>
+
+    <!-- المقال الثاني -->
+    <div style="flex: 1; min-width: 280px; max-width: 300px; text-align: center;">
+      <img src="images/choosing-by-mood.png" alt="Choosing Your Candle by Mood"
+           style="width: 100%; max-width: 300px; aspect-ratio: 1/1; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+      <h3>Choosing Your Candle by Mood</h3>
+    </div>
+    </div>
+      <div style="text-align: center; margin-top: 40px;">
+    <a href="journal.html" class="cta-btn">Discover the Stories Behind the Flame</a>
+  </div>
+</section>
+
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <h2>Be first to discover our new glow.</h2>
+    <form id="newsletterForm">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit" class="cta-btn">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" style="padding: 40px 20px; text-align: center;">
+  <p><bdi>© 2025 D’SOLÉA Atelier</bdi></p>
+  <nav>
+    <a href="#">Shipping & Returns</a> | 
+    <a href="#">FAQ</a>
+  </nav>
+  <p>Follow us: 
+    <a href="#">Instagram</a> | 
+    <a href="#">Pinterest</a> | 
+    <a href="#">Facebook</a>
+  </p>
+</footer>
+<script src="js/translations.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/cart-badge.js"></script>
+<script src="js/catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D'SOLÉA | Sign In & Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- اربطيه مع ملف الـ CSS الرئيسي لمشروعك -->
+      <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+  
+</head>
+<body class="auth-page">
+
+    <div class="auth-box">
+        <button type="button" onclick="toggleLanguage()" class="lang-btn auth-lang-btn">العربية</button>
+        <div class="auth-brand-header">
+            <h1>Let your space glow with soul</h1>
+            <p class="auth-tagline">Where every candle tells a story of serenity</p>
+        </div>
+
+        <hr class="auth-divider">
+        <h2 id="form-title">Sign in to your D'SOLÉA account</h2>
+
+        <!-- رسالة تنبيه ذكية عند التحويل التلقائي إلى Sign Up -->
+        <div id="auth-notice" class="auth-notice" role="status" aria-live="polite"></div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <form id="login-form" class="auth-form active">
+            <div class="auth-input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="login-email" placeholder="Email Address" required>
+            </div>
+
+            <div class="auth-input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="login-password" class="pass-input" placeholder="Password" required>
+                <i class="fa-regular fa-eye-slash toggle-password"></i>
+            </div>
+
+            <div class="auth-options">
+                <label>
+                    <input type="checkbox" id="remember-me"> Remember me
+                </label>
+                <a href="#" id="forgot-pass-link" class="auth-forgot-pass">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="auth-submit-btn">Sign In</button>
+        </form>
+
+        <!-- نموذج إنشاء حساب جديد -->
+        <form id="signup-form" class="auth-form">
+            <div class="auth-input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="signup-name" placeholder="Full Name" required>
+            </div>
+
+            <div class="auth-input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="signup-email" placeholder="Email Address" required>
+            </div>
+
+            <div class="auth-input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="signup-password" class="pass-input" placeholder="Create Password" required>
+                <i class="fa-regular fa-eye-slash toggle-password"></i>
+            </div>
+
+            <div class="auth-options">
+                <label>
+                    <input type="checkbox" id="signup-remember" checked> Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="auth-submit-btn">Create Account</button>
+        </form>
+
+        <p class="auth-switch-text">
+            <span id="switch-prompt">Don't have an account?</span>
+            <a href="#" id="switch-btn">Sign Up</a>
+        </p>
+    </div>
+
+    <script src="js/session.js"></script>
+    <script src="js/auth.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize Candle | D’SOLÉA Atelier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="product-page-body">
+
+  <!-- Header -->
+  <header>
+    <div class="header-logo" style="display: flex; align-items: center;">
+      <img src="images/D’SOLÉA logo.png" alt="Logo" style="width:40px;" class="rounded-pill">
+      <div class="logo" style="margin-left: 10px; font-family: 'Georgia', serif;"> D’SOLÉA Atelier</div>
+    </div>
+    <nav>
+      <a href="index.html" data-i18n="nav_home">Home</a>
+      <a href="shop.html" data-i18n="nav_shop">Shop</a>
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="journal.html" data-i18n="nav_journal">Journal</a>
+      <a href="contact.html" data-i18n="nav_contact">Contact</a>
+      <a href="cart.html" class="nav-cart"><span data-i18n="nav_cart">Cart</span> <span class="cart-count" hidden>0</span></a>
+    </nav>
+    <a href="shop.html" class="cta-btn" data-i18n="explore_collections">Explore Collections</a>
+    <button type="button" onclick="toggleLanguage()" class="lang-btn">العربية</button>
+  </header>
+
+  <!-- حاوية التخصيص -->
+  <main class="product-detail-container">
+    <!-- صورة الشمعة -->
+    <div class="product-image-box">
+      <img id="prod-img" src="" alt="Candle Preview">
+    </div>
+
+    <!-- تفاصيل الشمعة وخيارات التخصيص -->
+    <div class="product-info-box">
+      <span class="customize-subtitle">Customize Your Candle</span>
+      <h1 id="prod-title" class="detail-title">Loading...</h1>
+      <div id="prod-price" class="detail-price">30000 SYP</div>
+
+      <!-- 1. اختيار نوع الوعاء -->
+      <div class="option-group">
+        <label class="option-label">Vessel Type</label>
+        <div class="options-grid" id="vessel-options">
+          <button class="opt-btn active" onclick="selectOption(this)">Clear Glass</button>
+          <button class="opt-btn" onclick="selectOption(this)">Resin</button>
+          <button class="opt-btn" onclick="selectOption(this)">Metal Tin</button>
+          <button class="opt-btn" onclick="selectOption(this)">Travel Edition</button>
+        </div>
+      </div>
+
+      <!-- 2. اختيار نوع الفتيل -->
+      <div class="option-group">
+        <label class="option-label">Wick Type</label>
+        <div class="options-grid" id="wick-options">
+          <button class="opt-btn active" onclick="selectOption(this)">Cotton Wick</button>
+          <button class="opt-btn" onclick="selectOption(this)">Wood Wick</button>
+        </div>
+      </div>
+
+      <!-- 3. اختيار الحجم -->
+      <div class="option-group">
+        <label class="option-label">Size</label>
+        <div class="options-grid" id="size-options">
+          <button class="opt-btn" data-size="Small" onclick="selectSize(this)">Small</button>
+          <button class="opt-btn active" data-size="Medium" onclick="selectSize(this)">Medium</button>
+          <button class="opt-btn" data-size="Large" onclick="selectSize(this)">Large</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="scent-profile-label">Scent Profile</div>
+        <div id="prod-notes" class="detail-notes"></div>
+      </div>
+
+      <p id="stock-msg" class="stock-msg" role="status" hidden></p>
+
+     <div class="detail-actions">
+        <button id="add-to-cart-btn" class="btn-bag" onclick="addToBag()">Add to Cart</button>
+        <a href="cart.html" class="btn-back-shop">View Cart</a>
+        <a href="shop.html" class="btn-back-shop">← Back to Shop</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="product-footer-section">
+    <p><bdi>© 2025 D’SOLÉA Atelier</bdi></p>
+    <nav>
+      <a href="#">Shipping & Returns</a> | 
+      <a href="#">FAQ</a>
+    </nav>
+  </footer>
+
+  <!-- استدعاء ملف الجافاسكريبت الخارجي -->
+<script src="js/translations.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/cart-badge.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/session.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فحص الصور</title>
+<style>
+  body { font-family: Tahoma, sans-serif; background: #FBF9F7; color: #4B2C3F; padding: 24px; }
+  h1 { margin-top: 0; }
+  #summary { font-size: 1.2rem; font-weight: bold; margin-bottom: 16px; }
+  ul { list-style: none; padding: 0; direction: ltr; text-align: left; }
+  li { padding: 6px 10px; border-bottom: 1px solid #eae5de; font-family: monospace; }
+  .ok { color: #2e7d32; } .bad { color: #c62828; background: #fdecea; }
+</style>
+</head>
+<body>
+<h1>فحص صور الموقع</h1>
+<p>افتحي هذه الصفحة بالمتصفح بعد نسخ مجلد الصور. الصور الناقصة تظهر بالأحمر.</p>
+<div id="summary">جارٍ الفحص...</div>
+<ul id="list"></ul>
+<script>
+const PATHS = [
+ "images/D’SOLÉA logo.png",
+ "images/Lavender handmade candle.png",
+ "images/Pages of Stillness.png",
+ "images/The Glow Within.png",
+ "images/Whispers of Light.png",
+ "images/blossom_candle.png",
+ "images/candle-auth.jpg",
+ "images/choosing-by-mood.png",
+ "images/evening-rituals.png",
+ "images/journal/autumn-candle.png",
+ "images/journal/candle-by-mood-hero-clean.png",
+ "images/journal/candle-care.png",
+ "images/journal/evening-rituals.png",
+ "images/journal/love-candle.png",
+ "images/journal/meditation-candle.png",
+ "images/journal/occasion-candle.png",
+ "images/journal/story-behind-flame.png",
+ "images/journal/thinking-of-you.png",
+ "images/journal/travel candle..png",
+ "images/lavender-candle.png",
+ "images/lotus-flame.jpg",
+ "images/louts.png",
+ "images/louts_candle purple.png",
+ "images/mystic-garden.png",
+ "images/shop/Cirtus/Amalfi Lemon & Verbena.png",
+ "images/shop/Cirtus/Blood Orange & Ginger.png",
+ "images/shop/Cirtus/Calabrian Bergamot.png",
+ "images/shop/Cirtus/Citron & Cedar.png",
+ "images/shop/Cirtus/Kumquat & Rosemary.png",
+ "images/shop/Cirtus/Lemongrass & Lime.png",
+ "images/shop/Cirtus/Pink Grapefruit & Basil.png",
+ "images/shop/Cirtus/Pomelo & Mint Leaf.png",
+ "images/shop/Cirtus/Sunlit Mandarin.png",
+ "images/shop/Cirtus/Sweet Clementine & Clove.png",
+ "images/shop/Cirtus/Tangerine & Wild Fig.png",
+ "images/shop/Cirtus/Yuzu & White Tea.png",
+ "images/shop/Floral/Cherry-Blossom-_-Silk.png",
+ "images/shop/Floral/Gardenia-_-White-Tuberose_1.png",
+ "images/shop/Floral/Hibiscus-_-Pink-Pepper.png",
+ "images/shop/Floral/Iris-_-Violet-Leaf.png",
+ "images/shop/Floral/Lavender-_-Chamomile.png",
+ "images/shop/Floral/Lilac-_-Morning-Dew.png",
+ "images/shop/Floral/Magnolia-_-Pear.png",
+ "images/shop/Floral/Midnight-Jasmine.png",
+ "images/shop/Floral/Neroli-_-Orange-Blossom.png",
+ "images/shop/Floral/Peony-_-Blush-Suede.png",
+ "images/shop/Floral/Velvet-Damask-Rose.png",
+ "images/shop/Floral/Wild-Honeysuckle.png",
+ "images/shop/Fresh/Alpine Air & Snow.png",
+ "images/shop/Fresh/Crisp Cotton & Linen.png",
+ "images/shop/Fresh/Crushed Basil & Tomato Leaf.png",
+ "images/shop/Fresh/Cucumber & Aloe Vera.png",
+ "images/shop/Fresh/Eucalyptus & Peppermint.png",
+ "images/shop/Fresh/Fresh Mint & Rosemary.png",
+ "images/shop/Fresh/Green Tea & Matcha.png",
+ "images/shop/Fresh/Ocean Breeze & Driftwood.png",
+ "images/shop/Fresh/Rainwater & Wet Stone.png",
+ "images/shop/Fresh/Sea Salt & Sage.png",
+ "images/shop/Fresh/Water Lily & Lotus.png",
+ "images/shop/Fresh/White Tea & Bamboo.png",
+ "images/shop/Oriental/Black Orchid & Incense.png",
+ "images/shop/Oriental/Cardamom & Date.png",
+ "images/shop/Oriental/Cashmere Musk & Labdanum.png",
+ "images/shop/Oriental/Frankincense & Myrrh.png",
+ "images/shop/Oriental/Golden Amber & Vanilla.png",
+ "images/shop/Oriental/Honeyed Tobacco & Vanilla.png",
+ "images/shop/Oriental/Praline & Spiced Rum.png",
+ "images/shop/Oriental/Rose & Oud Noir.png",
+ "images/shop/Oriental/Royal Oud & Saffron.png",
+ "images/shop/Oriental/Saffron & Suede.png",
+ "images/shop/Oriental/Spiced Cinnamon & Clove.png",
+ "images/shop/Oriental/Velvet Tonka & Coffee.png",
+ "images/shop/Woody/Atlas Cedar & Vetiver.png",
+ "images/shop/Woody/Birch & Campfire.png",
+ "images/shop/Woody/Cashmere Wood & Musk.png",
+ "images/shop/Woody/Driftwood-_-Sea-Salt.png",
+ "images/shop/Woody/Ebony-_-Black-Cardamom.png",
+ "images/shop/Woody/Guaiac-Wood-_-Tonka.png",
+ "images/shop/Woody/Hinoki Cypress.png",
+ "images/shop/Woody/Mahogany-_-Teakwood.png",
+ "images/shop/Woody/Palo-Santo-_-Sage.png",
+ "images/shop/Woody/Patchouli-_-Moss.png",
+ "images/shop/Woody/Pine Needle & Fir Balsam.png",
+ "images/shop/Woody/Smoked Sandalwood.png"
+];
+const list = document.getElementById("list");
+let done = 0, missing = 0;
+PATHS.forEach((p) => {
+  const li = document.createElement("li");
+  li.textContent = "… " + p;
+  list.appendChild(li);
+  const img = new Image();
+  img.onload = () => { li.textContent = "✔ " + p; li.className = "ok"; finish(); };
+  img.onerror = () => { li.textContent = "✘ " + p; li.className = "bad"; missing++; list.prepend(li); finish(); };
+  img.src = p;
+});
+function finish() {
+  done++;
+  if (done === PATHS.length) {
+    document.getElementById("summary").textContent = missing === 0
+      ? "✔ كل الصور موجودة (" + PATHS.length + " صورة)"
+      : "✘ ناقص " + missing + " صورة من أصل " + PATHS.length + " — الأسماء بالأحمر بالأعلى";
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D’SOLÉA Atelier | Choose Your Candle by Mood</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Lato&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+<!-- Header -->
+  <header>
+    <div class="header-logo" style="display: flex; align-items: center;">
+      <img src="images/D’SOLÉA logo.png" alt="Avatar Logo" style="width:40px;" class="rounded-pill">
+      <div class="logo" style="margin-left: 10px; font-family: 'Georgia', serif;"> D’SOLÉA Atelier</div>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html" data-i18n="nav_home">Home</a>
+      <a href="shop.html" data-i18n="nav_shop">Shop</a>
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="journal.html" class="active" data-i18n="nav_journal">Journal</a>
+      <a href="contact.html" data-i18n="nav_contact">Contact</a>
+      <a href="cart.html" class="nav-cart"><span data-i18n="nav_cart">Cart</span> <span class="cart-count" hidden>0</span></a>
+    </nav>
+    <a href="shop.html" class="cta-btn" data-i18n="explore_collections">Explore Collections</a>
+    <button type="button" onclick="toggleLanguage()" class="lang-btn">العربية</button>
+  </header>
+  <!-- اسم البراند تحت الشريط وفوق الهيرو -->
+<div class="brand-heading">
+  D’SOLÉA 
+</div>
+<!-- Hero: صورة بالنص ومسافات متساوية عن الجوانب -->
+<section class="hero-article">
+  <div class="hero-article-container">
+    <div class="hero-article-text">
+      <div class="hero-article-title">How to Choose</div>
+      <div class="hero-article-title">Your Candle by</div>
+      <div class="hero-article-title">Mood</div>
+      <div class="hero-article-subtitle">
+        Every flame carries a message, and every scent opens a door to a different state of mind.
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- Article Content -->
+  <section class="article-content">
+    <p class="article-intro">Choosing a candle is not just about decoration—it’s about reflecting your inner mood.</p>
+
+    <div class="mood-wrapper">
+      <div class="mood-card">
+        <h3>Serenity</h3>
+        <p>Lavender or chamomile scents ease the mind and bring serenity.</p>
+      </div>
+      <div class="mood-card">
+        <h3>Energy</h3>
+        <p>Citrus notes like orange and lemon spark vitality.</p>
+      </div>
+      <div class="mood-card">
+        <h3>Warmth & Nostalgia</h3>
+        <p>Vanilla or cinnamon create a cozy, memory-filled atmosphere.</p>
+      </div>
+      <div class="mood-card">
+        <h3>Meditation & Clarity</h3>
+        <p>Woody scents such as sandalwood or incense help you focus inward.</p>
+      </div>
+      <div class="mood-card">
+        <h3>Romance</h3>
+        <p>Rose and jasmine add a poetic touch, like a silent language of love.</p>
+      </div>
+    </div>
+
+    <p class="closing-note"> Remember: a candle is not just a flame, it’s a mirror of your mood and soul🤍</p>
+    <a href="shop.html" class="cta-button">Find the candle for your soul</a>
+  </section>
+   <div class="gold-divider"></div>
+  <!-- Related Articles -->
+  <section class="related">
+    <h3>Related Articles</h3>
+    <ul>
+      <li><a href="article2.html">A Candle Is Enough to Say: I’m Thinking of You</a></li>
+      <li><a href="article3.html">Evening Rituals: How to Create a Moment of Calm?</a></li>
+    </ul>
+    <a href="journal.html" class="cta-button">Back to Journal</a>
+  </section>
+
+
+  <!-- Footer -->
+   <footer class="site-footer" style="padding: 40px 20px; text-align: center;">
+    <p><bdi>© 2025 D’SOLÉA Atelier</bdi></p>
+    <nav> 
+      <a href="#">Shipping & Returns</a> | 
+      <a href="#">FAQ</a>
+    </nav>
+    <p>Follow us: 
+      <a href="#">Instagram</a> | 
+      <a href="#">Pinterest</a> | 
+      <a href="#">Facebook</a>
+    </p>
+  </footer>
+  <script src="js/translations.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/cart-badge.js"></script>
+</body>
+</html>
