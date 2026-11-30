@@ -1,0 +1,20 @@
+{
+  "name": "dsolea-atelier",
+  "version": "1.0.0",
+  "description": "D’SOLÉA Atelier — store website with a products API and admin dashboard",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "npm": "^12.2.3",
+    "start": "^5.1.0"
+  }
+}

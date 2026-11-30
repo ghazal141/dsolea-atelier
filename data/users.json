@@ -1,0 +1,26 @@
+[
+  {
+    "id": "u0001",
+    "name": "Ghazal",
+    "email": "gahzal@gmail.com",
+    "salt": "d3a3de0791dea1516323ba5e9a283cfe",
+    "passwordHash": "15d69ba759d60d1f8913f2e8c43cde6f19900ce8d22fa2c004337a46e5238cd3b15ca2529087ece8dfb528887c5d674e3a2c58506dce40346a692e3453a0ca74",
+    "createdAt": "2026-11-27T09:00:46.934Z"
+  },
+  {
+    "id": "ufd0185cb23ac",
+    "name": "Ghazal Radwan",
+    "email": "ghazalradwan763@gmail.com",
+    "salt": "70470b3e9583ca94525b17885d170d09",
+    "passwordHash": "2bffe11d18f8100b6addc0efd8af2cd296b42709a6e047f7a738c6064f1936264b0d2842f259ea5daea1c9723c55f85367fc01c182b8470303579483b9965d6e",
+    "createdAt": "2026-11-27T09:26:07.379Z"
+  },
+  {
+    "id": "u1d761e06ec48",
+    "name": "zeina",
+    "email": "zozo999@gmail.com",
+    "salt": "f2f7c3b020c4c74bff174444f8a8bf46",
+    "passwordHash": "8b6514833aa417216c052e277064b7f6794765d47eb33d1029314d9f3cbe256354a5b40f235f4eecdacfa2e92de46f1b97a72a47835df446e9254a27f62ba6fa",
+    "createdAt": "2026-11-29T21:18:48.984Z"
+  }
+]
